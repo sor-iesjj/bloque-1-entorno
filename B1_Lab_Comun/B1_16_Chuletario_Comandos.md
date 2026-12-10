@@ -103,9 +103,10 @@ Solo en la versión Hyper-V de la práctica. Del 66 al 73, el 78 y el 79 van en 
 | :--- | :--- | :--- | :--- |
 | 32 | Servidor · Admin | `icacls C:\Compartida /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" "juan:(OI)(CI)M" "pedro:(OI)(CI)M" "maria:(OI)(CI)RX"` | Administradores y SYSTEM: control total · juan y pedro: modificar · maria: lectura. |
 | 33 | Servidor · Admin | `icacls C:\Compartida /inheritance:r` | Corta la herencia y quita lo heredado. |
-| 34 | Servidor · Admin | `icacls C:\Compartida /remove "*S-1-5-11"` | Quita a *Usuarios autentificados* (lo puesto a mano en B1.16b). |
+| 34 | Servidor · Admin | `icacls C:\Compartida /remove "*S-1-5-11" "*S-1-5-32-545" "*S-1-3-0"` | Quita a *Usuarios autentificados* (lo puesto a mano en B1.16b), a *Usuarios* y a *CREATOR OWNER*. Si alguno ya no está, no pasa nada. |
 | 35 | Servidor · Admin | `icacls C:\Compartida\pedro_2.txt` | Permisos de un archivo: deben salir heredados `(I)`. |
 | 36 | Cliente · Normal | `Get-Content S:\pedro_2.txt` | Lee un archivo de `S:`. |
+| 80 | Servidor · Admin | `icacls C:\Compartida\* /reset` | Los archivos de dentro vuelven a copiar la lista de su carpeta. Para dejar limpia una carpeta que se quedó a medias. |
 
 ### B1.16d y B1.16e · Impresora compartida
 
