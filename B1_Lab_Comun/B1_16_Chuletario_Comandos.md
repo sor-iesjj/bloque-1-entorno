@@ -123,6 +123,9 @@ Solo en la versión Hyper-V de la práctica. Del 66 al 73, el 78 y el 79 van en 
 | 45 | Cliente · Normal | `"Hola, soy <usuario> e imprimo desde W11-CLI" \| Out-Printer -Name \\W11-SRV\LAB-PDF` | Imprime en la impresora compartida. |
 | 46 | Servidor · Admin | `Get-PrintJob -PrinterName LAB-PDF \| Select-Object Id, UserName, DocumentName, SubmittedTime` | Quién imprimió qué y cuándo. |
 | 47 | Servidor | `Get-ChildItem C:\Impresiones` | Lista los PDF generados. |
+| 81 | Servidor · Admin | `Get-PrinterDriver \| Select-Object Name` | 💻 **Solo con comando.** Controladores de impresora instalados. Antes del Paso 2.3 de B1.16d tiene que salir `Microsoft Print To PDF`. |
+| 82 | Servidor · Admin | `Stop-Service Spooler` | Para la Cola de impresión. Solo si activar *Microsoft Print to PDF* da el error `0x800F0922` (B1.16d, Paso 2.2). |
+| 83 | Servidor · Admin | `Start-Service Spooler` | Vuelve a arrancar la Cola de impresión después del 82. |
 
 ### B1.16f · Escritorio remoto
 
